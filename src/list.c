@@ -129,13 +129,12 @@ add_sorted_into_list(list_ptr list, void *data, compare_function fn_compare)
 int
 remove_from_list(list_ptr list, void *value, compare_function fn_compare, free_function fn_free)
 {
-    int index = 0;
     node_ptr current;
     if (list == NULL || value == NULL || fn_compare == NULL) {
-        return -2;
+        return -1;
     }
     if (list->head == NULL) {
-        return -1;
+        return 1;
     }
     list->iterate = NULL;
     current = list->head;
@@ -158,12 +157,11 @@ remove_from_list(list_ptr list, void *value, compare_function fn_compare, free_f
                 fn_free(current->data);
             }
             free_node(current);
-            return index;
+            return 0;
         }
-        index++;
         current = current->next;
     }
-    return -1;
+    return 1;
 }
 
 int

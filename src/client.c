@@ -51,7 +51,12 @@ test_list()
     } else {
         puts("Not found: done");
     }
-    printf("count: %d\n", count_list(list));
+    printf("count: %d\n", count_list(list));\
+    if (remove_from_list(list, "abcd", compare_data, NULL) == 0) {
+        puts("successfully removed: abcd");
+    } else {
+        puts("failed to remove: abcd");
+    }
     puts("list data...");
     iterate_list_set_head(list);
     while ((data = iterate_list_next(list)) != NULL) {
