@@ -349,7 +349,6 @@ iterate_list_prev(list_ptr list)
 int
 iterate_list_delete(list_ptr list, free_function fn_free)
 {
-    void *data;
     node_ptr current;
     if (list == NULL) {
         return -2;

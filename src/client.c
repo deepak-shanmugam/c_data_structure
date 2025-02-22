@@ -28,26 +28,27 @@ static int
 test_list()
 {
     int index;
-    char *word[] = {"hello", "duck", "welcome", "test", "book", "single", "abcd", "hello", NULL};
-    list_ptr list = create_list();
     char *data;
+    char *word[] = {"hello", "duck", "welcome", "test", "book", "single", "abcd", "hello", NULL};
 
-    puts("testing: list...!");
+    list_ptr list = create_list();
+
+    puts("testing: list");
     if (list == NULL) {
         puts("list creation failed!");
         return 1;
     }
 
+    puts("add data into list...");
     for (index = 0; word[index] != NULL ; index++) {
         if (add_into_list(list, word[index]) == NULL) {
             puts("add list: failed!");
         }
     }
-    puts("added into list...");
+    
+    printf("count: %d\n", count_list(list));
 
-    puts("sort...");
-    sort_list(list, compare_data);
-
+    puts("search data in list...");
     if (search_list(list, "abcd", compare_data) != NULL) {
         puts("found: abcd");
     } else {
@@ -60,13 +61,15 @@ test_list()
         puts("Not found: done");
     }
 
-    printf("count: %d\n", count_list(list));
-
+    puts("remove data from list...");
     if (remove_from_list(list, "abcd", compare_data, NULL) == 0) {
         puts("successfully removed: abcd");
     } else {
         puts("failed to remove: abcd");
     }
+
+    puts("sort list...");
+    sort_list(list, compare_data);
 
     puts("list data...");
     iterate_list_set_head(list);
@@ -80,6 +83,7 @@ test_list()
         puts(data);
     }
 
+    puts("free list...");
     free_list(list, NULL); /* Note: the data elements shouldn't be freed. Hence, NULL */
     puts("successfully tested list!\n");
     return 0;
@@ -90,23 +94,25 @@ test_array_list()
 {
     int index;
     char *word[] = {"hello", "duck", "welcome", "test", "book", "single", "abcd", "hello", NULL};
+    
     a_list_ptr a_list = create_arraylist();
 
-    puts("testing: array list...!");
+    puts("testing: array list");
     if (a_list == NULL) {
         puts("array list: failed to create!");
         return 1;
     }
 
+    puts("add data into array list...");
     for (index = 0; word[index] != 0; index++) {
         if (add_into_arraylist(a_list, word[index]) == NULL) {
             puts("insertion failed...");
         }
     }
-    puts("successfully added elements...");
+    
+    printf("count: %d\n", count_arraylist(a_list));
 
-    printf("total count: %d\n", count_arraylist(a_list));
-
+    puts("search data in array list...");
     if (search_arraylist(a_list, "abcd", compare_data) == NULL) {
         puts("Not found: abcd");
     } else {
@@ -119,13 +125,15 @@ test_array_list()
         puts("found: done");
     }
 
-    puts("sort...");
+    puts("sort array list...");
     sort_arraylist(a_list, compare_data);
 
+    puts("get data from array list...");
     for (index = 0; index < count_arraylist(a_list); index++) {
         puts(get_data_from_arraylist(a_list, index));
     }
 
+    puts("free array list...");
     free_arraylist(a_list, NULL); /* Note: the data elements shouldn't be freed. Hence, NULL */
     puts("successfully tested array list...!\n");
     return 0;

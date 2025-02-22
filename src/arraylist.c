@@ -103,8 +103,6 @@ search_arraylist(a_list_ptr a_list, void *value, compare_function fn_compare)
 void
 sort_arraylist(a_list_ptr a_list, compare_function fn_compare)
 {
-    int32_t first, second;
-    void *temp;
     if (a_list == NULL || fn_compare == NULL) {
         return;
     }
