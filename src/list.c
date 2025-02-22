@@ -12,20 +12,29 @@
 
 #include "list.h"
 
+/* incomplete datatype definition */
 typedef struct node* node_ptr;
 
+/* node structure */
 struct node {
     void        *data;
     struct node *next;
     struct node *prev;
 };
 
+/* list structure */
 struct list {
     struct node *head;
     struct node *tail;
     struct node *iterate;
 };
 
+/* static functions */
+static node_ptr merge_sort(node_ptr head, compare_function fn_compare);
+static node_ptr merge(node_ptr left, node_ptr right, compare_function fn_compare);
+static node_ptr find_middle_node(node_ptr node);
+
+/* static node functions */
 static node_ptr create_node(void *data);
 static void free_node(node_ptr node);
 
@@ -200,9 +209,94 @@ search_list(list_ptr list, void *value, compare_function fn_compare)
 void
 sort_list(list_ptr list, compare_function fn_compare)
 {
-    /*
-     * pending implementation
-     */
+    if (list == NULL || fn_compare == NULL) {
+        return;
+    }
+    if (list->head == NULL) {
+        return;
+    }
+    list->head = merge_sort(list->head, fn_compare);
+    list->tail = list->head;
+    while (list->tail->next != NULL) {
+        list->tail = list->tail->next;
+    }
+}
+
+static node_ptr
+merge_sort(node_ptr head, compare_function fn_compare)
+{
+    node_ptr left, right, middle, half;
+    if (head == NULL || head->next == NULL) {
+        return head;
+    }
+    middle = find_middle_node(head);
+    half = middle->next;
+    middle->next = NULL;
+    half->prev = NULL;
+    left = merge_sort(head, fn_compare);
+    right = merge_sort(half, fn_compare);
+    return merge(left, right, fn_compare);
+}
+
+static node_ptr
+merge(node_ptr left, node_ptr right, compare_function fn_compare)
+{
+    node_ptr head, current;
+    if (left == NULL) {
+        return right;
+    }
+    if (right == NULL) {
+        return left;
+    }
+    head = NULL;
+    current = NULL;
+    while (left != NULL && right != NULL) {
+        if (fn_compare(left->data, right->data) > 0) {
+            if (head == NULL) {
+                head = right;
+                current = head;
+            } else {
+                right->prev = current;
+                current->next = right;
+                current = current->next;
+            }
+            right = right->next;
+        } else {
+            if (head == NULL) {
+                head = left;
+                current = head;
+            } else {
+                left->prev = current;
+                current->next = left;
+                current = current->next;
+            }
+            left = left->next;
+        }
+    }
+    if (left != NULL) {
+        current->next = left;
+        left->prev = current;
+    } else {
+        current->next = right;
+        right->prev = current;
+    }
+    return head;
+}
+
+static node_ptr
+find_middle_node(node_ptr node)
+{
+    node_ptr slow, fast;
+    if (node == NULL || node->next == NULL) {
+        return node;
+    }
+    slow = node;
+    fast = node->next;
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;
 }
 
 void

@@ -15,11 +15,15 @@
 
 #define ALLOC_SIZE 1024
 
+/* array_list structure */
 struct array_list {
     void **array;
     int32_t count;
     int32_t size;
 };
+
+/* static functions */
+static void bubble_sort(void **arr, int32_t size, compare_function fn_compare);
 
 
 a_list_ptr
@@ -100,10 +104,15 @@ search_arraylist(a_list_ptr a_list, void *value, compare_function fn_compare)
 void
 sort_arraylist(a_list_ptr a_list, compare_function fn_compare)
 {
+    int32_t first, second;
+    void *temp;
     if (a_list == NULL || fn_compare == NULL) {
         return;
     }
-    qsort(a_list->array, a_list->count, sizeof(void *), fn_compare);
+    /*
+     * change sort algorithm later
+     */
+    bubble_sort(a_list->array, a_list->count, fn_compare);
 }
 
 int32_t
@@ -113,4 +122,23 @@ count_arraylist(a_list_ptr a_list)
         return 0;
     }
     return a_list->count;
+}
+
+static void
+bubble_sort(void **arr, int32_t size, compare_function fn_compare)
+{
+    int32_t first, second;
+    void *temp;
+    if (arr == NULL || size <= 0 || fn_compare == NULL) {
+        return;
+    }
+    for (first = 0; first < size; first++) {
+        for (second = first + 1; second < size; second++) {
+            if (fn_compare(arr[first], arr[second]) > 0) {
+                temp = arr[first];
+                arr[first] = arr[second];
+                arr[second] = temp;
+            }
+        }
+    }
 }
