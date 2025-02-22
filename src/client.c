@@ -80,7 +80,7 @@ test_list()
         puts(data);
     }
 
-    free_list(list, NULL);
+    free_list(list, NULL); /* Note: the data elements shouldn't be freed. Hence, NULL */
     puts("successfully tested list!\n");
     return 0;
 }
@@ -126,7 +126,7 @@ test_array_list()
         puts(get_data_from_arraylist(a_list, index));
     }
 
-    free_arraylist(a_list, NULL);
+    free_arraylist(a_list, NULL); /* Note: the data elements shouldn't be freed. Hence, NULL */
     puts("successfully tested array list...!\n");
     return 0;
 }

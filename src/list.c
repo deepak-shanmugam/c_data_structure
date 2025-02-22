@@ -7,7 +7,6 @@
  * copyright (C) 2025 Deepak Shanmugam
  */
 
-#include <stdio.h>
 #include <stdlib.h>
 
 #include "list.h"
